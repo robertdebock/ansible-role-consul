@@ -9,7 +9,7 @@
 
 - name: Install consul
   ansible.builtin.package:
-    name: consul
+    name: "{{ 'consul-enterprise' if consul_edition == 'enterprise' else 'consul' }}"
     state: present
   when:
     - consul_install_package
@@ -67,6 +67,7 @@
   notify:
     - Restart consul
   when:
+    - consul_edition == "enterprise"
     - consul_license is defined
     - consul_license != ""
 
@@ -77,5 +78,4 @@
     enabled: true
   when:
     - consule_service_started_and_enabled
-    - consul_license is defined
-    - consul_license != ""
+    - consul_edition == "community" or (consul_license is defined and consul_license != "")

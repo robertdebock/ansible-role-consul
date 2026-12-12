@@ -7,6 +7,13 @@
       - consul_install_package is boolean
     quiet: true
 
+- name: assert | Test consul_edition
+  ansible.builtin.assert:
+    that:
+      - consul_edition is defined
+      - consul_edition in [ "community", "enterprise" ]
+    quiet: true
+
 - name: assert | Test consul_license
   ansible.builtin.assert:
     that:

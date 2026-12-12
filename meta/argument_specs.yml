@@ -11,10 +11,17 @@ argument_specs:
         type: "bool"
         default: true
         description: "You can install consul using a package in this role. If you have installed consul manually, set this to `false`."
+      consul_edition:
+        type: "str"
+        default: "community"
+        choices:
+          - "community"
+          - "enterprise"
+        description: "The edition to install: `community` or `enterprise`. This role is tested with `community` only."
       consul_license:
         type: "str"
         default: ""
-        description: "Consul requires a license. Without setting a license (or an empty license), some steps are skipped."
+        description: "The enterprise edition requires a license. Without a license the enterprise edition is installed, but not started. The community edition ignores the license."
       consul_datacenter:
         type: "str"
         default: "my-dc-1"

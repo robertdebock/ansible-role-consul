@@ -58,7 +58,11 @@ The default values for the variables are set in [`defaults/main.yml`](https://gi
 # consul manually, set this to `false`.
 consul_install_package: true
 
-# Consul requires a license. Without setting a license (or an empty license), some steps are skipped.
+# The edition to install: "community" or "enterprise". This role is tested with "community" only.
+consul_edition: community
+
+# The enterprise edition requires a license. Without a license the enterprise edition is installed, but not started.
+# The community edition ignores the license.
 consul_license: ""
 
 # This flag controls the datacenter in which the agent is running.

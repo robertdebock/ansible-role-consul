@@ -9,6 +9,9 @@
       consul_bootstrap_expect: 1
       consul_encrypt: "6r73CP0icJrap1tsQ17yuqzVguho4/yz+aI/dkVg2Kk="
       consul_bind_addr: "0.0.0.0"
+      # systemd only sees consul as started once it joined a cluster, so let this single node join itself.
+      consul_retry_join:
+        - "127.0.0.1"
       consul_services:
         - name: web
           tags:
